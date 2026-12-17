@@ -230,7 +230,11 @@ $env:BTO_HARDWARE_TOKEN = [guid]::NewGuid().ToString('N')
 
 ## インストール
 
-### ビルド
+### Windows（ビルド済みのファイル）
+
+[Releases](https://github.com/bit-trade-one/BTO_Hardware_CLI/releases) から `bto_hardware-<バージョン>-windows-x86_64.zip` をダウンロードして展開し、`bto_hardware.exe` を好きな場所に置きます（環境変数 `PATH` の通ったフォルダに置くと、`bto_hardware` だけで実行できます）。Windows 10 / 11（64 ビット）で動きます。Visual C++ ランタイムなどのインストールは不要です。
+
+### ソースからビルドする（Linux / macOS など）
 
 [Rust](https://www.rust-lang.org/) 1.88 以降が必要です。
 
@@ -238,6 +242,8 @@ $env:BTO_HARDWARE_TOKEN = [guid]::NewGuid().ToString('N')
 cargo build --release
 # target/release/bto_hardware(.exe) ができる
 ```
+
+Windows では、`.cargo/config.toml` の設定で C ランタイムを静的リンクします（配布用のファイルが Visual C++ ランタイムなしで動くようにするため）。
 
 ### Linux
 

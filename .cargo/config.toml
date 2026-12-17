@@ -1,0 +1,4 @@
+# Windows の配布用バイナリが Visual C++ ランタイム（VCRUNTIME140.dll）を使わずに動くよう、
+# C ランタイムを静的リンクする（まっさらな Windows には入っていないことがあるため）
+[target.x86_64-pc-windows-msvc]
+rustflags = ["-C", "target-feature=+crt-static"]
