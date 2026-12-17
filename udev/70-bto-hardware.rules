@@ -1,0 +1,11 @@
+# BTO Hardware MCP（bto_hardware）: ビット・トレード・ワンの USB 機器を root なしで使えるようにする
+# 入れ方:
+#   sudo cp 70-bto-hardware.rules /etc/udev/rules.d/
+#   sudo udevadm control --reload-rules && sudo udevadm trigger
+# そのあと機器をつなぎ直す（旧ツールの 70-bto-adubru.rules / 70-bto-adir01p.rules は消してよい）
+# 製品を足したときは、その PID を下に 1 行足す
+
+# ADUBRU（USB 接続リレー制御基板）: ADUBRU5 / ADUBRU9 の標準ファームと複数台接続ファーム（台番号 1〜5）
+KERNEL=="hidraw*", ATTRS{idVendor}=="22ea", ATTRS{idProduct}=="005e|005f|007f|0080|0081|0082|0084|0085|0086|0087", MODE="0666", TAG+="uaccess"
+# ADIR01P（USB赤外線リモコンアドバンス）
+KERNEL=="hidraw*", ATTRS{idVendor}=="22ea", ATTRS{idProduct}=="003a", MODE="0666", TAG+="uaccess"

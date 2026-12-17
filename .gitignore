@@ -1,0 +1,5 @@
+/target
+.claude/settings.local.json
+# 自分のリモコンの信号（テスト用に置いたもの）は git に入れない
+/transmit_data.csv
+/SPEC.md
